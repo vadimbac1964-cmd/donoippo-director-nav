@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Навігатор директора ліцею — Законодавство України про освіту</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark brand-mark--logo" aria-hidden="true">
+          <img src="logoIPPO5.png" alt="Логотип Донецького ІППО" class="brand-logo-img">
+        </div>
+        <div>
+          <div class="brand-dept">Кафедра управління та адміністрування</div>
+          <h1 class="brand-title">Навігатор директора ліцею</h1>
+          <p class="brand-subtitle">Законодавство України про освіту • типові ситуації, цитати та алгоритми дій</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Основна навігація">
+        <button type="button" class="nav-tab active" data-view="navigator">Ситуації</button>
+        <button type="button" class="nav-tab" data-view="laws">База законів</button>
+        <button type="button" class="nav-tab" data-view="roadmap">До 2027 року</button>
+        <button type="button" class="nav-tab" data-view="saved">
+          Обране <span class="nav-badge" id="savedCountBadge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- Головний екран навігатора ситуацій -->
+    <section id="view-navigator" class="view-panel active">
+      <div class="search-bar-card">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Пошук ситуації, статті або номера документа (напр.: булінг, 1666, укриття, ІПР, 15 днів, 10 клас)..."
+              autocomplete="off"
+            >
+            <button type="button" id="clearSearchBtn" class="clear-search-btn" title="Очистити пошук" aria-label="Очистити пошук">✕</button>
+          </div>
+          <span class="stats-chip" id="resultsChip">Знайдено: 0</span>
+        </div>
+        <div class="quick-tags" id="quickTags"></div>
+      </div>
+
+      <div class="update-banner">
+        <div>
+          <strong>Уточнення щодо «Постанови № 166» та психологічної служби:</strong> актуальний нормативно-правовий акт —
+          <strong>Наказ МОН України № 1666 від 02.10.2026</strong> (зареєстровано в Мін’юсті 20.11.2026 за № 1578/46972),
+          який замінив попередній наказ № 509 (2018 р.).
+        </div>
+        <button type="button" class="update-banner-btn" id="open1666Btn">Відкрити роз’яснення →</button>
+      </div>
+
+      <div class="categories-strip" id="categoriesStrip" aria-label="Фільтр за категоріями"></div>
+
+      <div class="workspace-grid">
+        <div class="situations-column" id="situationsList" aria-label="Список типових ситуацій"></div>
+        <div class="detail-column" id="detailPanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Реєстр законів та наказів -->
+    <section id="view-laws" class="view-panel">
+      <div class="section-card">
+        <h2>Реєстр ключових нормативно-правових актів України</h2>
+        <p class="section-lead">
+          Усі закони, постанови Кабінету Міністрів та накази МОН, використані у ситуаціях навігатора.
+          Перед підписанням важливих документів перевіряйте чинну редакцію за посиланням.
+        </p>
+        <div class="table-wrap">
+          <table class="laws-table">
+            <thead>
+              <tr>
+                <th>Назва документа</th>
+                <th>Реквізити</th>
+                <th>Ключові норми для директора ліцею</th>
+                <th>Статус</th>
+                <th>Офіційне джерело</th>
+              </tr>
+            </thead>
+            <tbody id="lawsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Дорожня карта реформи ліцею до 2027 року -->
+    <section id="view-roadmap" class="view-panel">
+      <div class="section-card">
+        <h2>Дорожня карта директора ліцею до 1 вересня 2027 року</h2>
+        <p class="section-lead">
+          Головні нормативні віхи реформи старшої профільної школи та психологічної служби, які потрібно врахувати під час планування розвитку ліцею.
+        </p>
+        <div class="timeline-grid" id="roadmapGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>Довідкова примітка:</strong> матеріали навігатора підготовлено станом на грудень 2026 року на основі чинних законів України, постанов КМУ та наказів МОН для зручної щоденної роботи директора ліцею. Сервіс має інформаційно-методичний характер і не замінює офіційної правової консультації. Усі чеклісти та список «Обране» зберігаються локально у вашому браузері.
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
